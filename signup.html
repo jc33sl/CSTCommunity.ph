@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Create Account — CSTCommunity</title>
+
+<link rel="stylesheet" href="theme.css">
+<script defer src="theme.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #f0f0f0;
+}
+
+header.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: transparent;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #fff;
+  background-color: #db4437;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.site-title, .small { color: #db4437; font-weight: 600; margin: 0; }
+
+nav.nav .cta { text-decoration: none; font-weight: 600; color: #db4437; margin-right: 12px; }
+nav.nav button.theme-toggle {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #555;
+  color: #fff;
+  transition: 0.25s;
+}
+nav.nav button.theme-toggle:hover { background-color: #777; }
+
+main.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+.card {
+  padding: 32px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 { margin-bottom: 16px; font-size: 2rem; }
+p.lead { margin-bottom: 24px; font-size: 1.1rem; color: #db4437; }
+
+form .field { display: flex; flex-direction: column; margin-bottom: 16px; }
+form .field label { margin-bottom: 6px; font-weight: 600; }
+form .field input, form .field select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+  transition: 0.25s;
+}
+form .field input:focus,
+form .field select:focus { outline: none; border-color: #db4437; box-shadow: 0 0 0 2px rgba(219,68,55,0.2); }
+
+.hint { font-size: 0.85rem; color: #777; margin-top: 4px; }
+.error-msg { font-size: 0.85rem; color: red; margin-top: 4px; display: none; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.actions { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+.btn {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.25s;
+}
+.btn.primary { background-color: #db4437; color: #fff; }
+.btn.primary:hover { background-color: #c1351d; }
+.btn.ghost { background-color: #f0f0f0; color: #333; border: 1px solid #ccc; }
+.btn.ghost:hover { background-color: #e0e0e0; }
+
+.or-separator { text-align: center; margin: 18px 0; font-weight: 600; color: #777; }
+.oauth-row { display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  color: white;
+  text-decoration: none;
+  transition: 0.25s;
+}
+.google { background: #db4437; }
+.google:hover { background: #c1351d; }
+.facebook { background: #4267B2; }
+.facebook:hover { background: #2e4a91; }
+
+.dark body { background-color: #1e1e1e; color: #fff; }
+.dark .card { background-color: #2c2c2c; color: #fff; }
+
+@media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <div class="site-title">CSTCommunity.ph</div>
+      <div class="small">Collaborative space • IT Cybersecurity</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="login.html" class="cta">Log in</a>
+    <button id="themeToggle" class="theme-toggle">Dark mode</button>
+  </nav>
+</header>
+
+<main class="container">
+<section class="card">
+  <h1>Create an account</h1>
+  <p class="lead">Only the essentials — quick and easy sign-up.</p>
+
+  <form id="signupForm">
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" id="signupName" placeholder="Dela Cruz, Juan A." required>
+      <div class="hint">Format: Surname, First Name Middle Initial.</div>
+      <div class="error-msg" id="errorName"></div>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="you@domain.edu" required>
+      <div class="error-msg" id="errorEmail"></div>
+    </div>
+
+    <div class="field">
+      <label>Phone (optional)</label>
+      <input type="tel" id="signupPhone" placeholder="0917XXXXXXXX">
+      <div class="error-msg" id="errorPhone"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="signupPassword" minlength="8" required>
+        <div class="error-msg" id="errorPassword"></div>
+      </div>
+
+      <div class="field">
+        <label>Role (optional)</label>
+        <select id="signupRole">
+          <option>Student</option>
+          <option>Faculty</option>
+          <option>Alumni</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">Create account</button>
+      <a href="login.html" class="btn ghost">Already have an account?</a>
+    </div>
+
+    <div class="or-separator">—— OR ——</div>
+
+    <div class="oauth-row">
+      <a class="oauth-btn google" onclick="alert('Google signup placeholder')">Sign up with Google</a>
+      <a class="oauth-btn facebook" onclick="alert('Facebook signup placeholder')">Sign up with Facebook</a>
+    </div>
+  </form>
+</section>
+</main>
+
+<script>
+const signupForm = document.getElementById('signupForm');
+signupForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  // Clear previous errors
+  document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPassword').value.trim();
+
+  let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+
+  let valid = true;
+
+  if(accounts.some(acc => acc.email === email)){
+    const err = document.getElementById('errorEmail');
+    err.textContent = "Account already exists. Please log in.";
+    err.style.display = 'block';
+    valid = false;
+  }
+
+  const namePattern = /^[A-Za-z]+, [A-Za-z]+(?: [A-Za-z]+)*(?: [A-Za-z]\.)?$/;
+  if(!namePattern.test(name)){
+    const err = document.getElementById('errorName');
+    err.textContent = "Full name must follow: Surname, First M.I.";
+    err.style.display = 'block';
+    valid = false;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailPattern.test(email)){
+    const err = document.getElementById('errorEmail');
+    err.textContent = "Invalid email format.";
+    err.style.display = 'block';
+    valid = false;
+  }
+
+  if(pass.length < 8){
+    const err = document.getElementById('errorPassword');
+    err.textContent = "Password must be at least 8 characters.";
+    err.style.display = 'block';
+    valid = false;
+  }
+
+  if(!valid) return;
+
+  accounts.push({name,email,password:pass});
+  localStorage.setItem("accounts", JSON.stringify(accounts));
+
+  alert("Account created successfully!");
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

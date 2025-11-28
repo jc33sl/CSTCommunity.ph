@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages — CSTCommunity</title>
+
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="theme.js"></script>
+
+  <style>
+    /* Universal box-sizing */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f0f0f0;
+
+    }
+
+    header.header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background-color: transparent;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff;
+      background-color: #db4437;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .site-title, .small { color: #db4437; font-weight: 600; margin: 0; }
+    nav.nav a { text-decoration: none; font-weight: 600; color: #db4437; margin-right: 12px; }
+    nav.nav a.cta { font-weight: 700; }
+    nav.nav button.theme-toggle {
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #555;
+      color: #fff;
+      transition: 0.25s;
+    }
+    nav.nav button.theme-toggle:hover { background-color: #777; }
+
+    main.container {
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      width: 100%;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1200px; /* maximized width */
+    }
+
+    h1 { margin-bottom: 16px; font-size: 2rem; }
+    p.lead { margin-bottom: 24px; font-size: 1.1rem; color: #db4437; }
+
+    .messages-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+    }
+
+    .sidebar {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .chat-user {
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      margin-bottom: 12px;
+      transition: .25s;
+    }
+    .chat-user:hover { background: #db4437; color: #fff; border-color: #db4437; }
+    .chat-user.active { background: #c1351d; color: #fff; border-color: #c1351d; }
+
+    .chat-window {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      height: 75vh;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      max-width: 70%;
+    }
+
+    .me { background: #db4437; color: #fff; margin-left: auto; }
+    .them { background: #f0f0f0; color: #000; }
+
+    .chat-input {
+      display: flex;
+      gap: 12px;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+    }
+    .btn.primary {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background-color: #db4437;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.primary:hover { background-color: #c1351d; }
+
+    /* Dark mode */
+    .dark body { background-color: #1e1e1e; color: #fff; }
+    .dark .sidebar, .dark .chat-window { background-color: #2c2c2c; color: #fff; }
+    .dark .chat-user { border-color: #444; }
+    .dark .chat-user.active { background: #c1351d; color: #fff; border-color: #c1351d; }
+    .dark .bubble.them { background: #444; color: #fff; }
+
+    @media (max-width: 900px) { .messages-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <div class="site-title">CSTCommunity.ph</div>
+      <div class="small">Messages</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="profile.html">Profile</a>
+    <a href="discussion.html">Discussion</a>
+    <a href="resources.html">Resources</a>
+
+    <a href="announcements.html">Announcement</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="events.html">Events</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html" class="cta" onclick="return confirmLogout()">Log out</a>
+    <button id="themeToggle" class="theme-toggle">Dark mode</button>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="card messages-layout">
+
+    <!-- Sidebar user list -->
+    <aside class="sidebar">
+      <h3>Chats</h3>
+      <div class="chat-user" onclick="selectChat(this)">Anna Mae</div>
+      <div class="chat-user" onclick="selectChat(this)">CyberSec Tutor</div>
+      <div class="chat-user" onclick="selectChat(this)">Lab Group 5</div>
+      <div class="chat-user" onclick="selectChat(this)">FEU Org IT</div>
+    </aside>
+
+    <!-- Chat window -->
+    <section class="chat-window">
+      <div class="chat-body" id="chatBody">
+        <div class="bubble them">Hey, need help with the SQL lab?</div>
+        <div class="bubble me">Yes po, I’m stuck on part 2 😭</div>
+        <div class="bubble them">Send screenshot, I'll guide you.</div>
+      </div>
+
+      <form class="chat-input" onsubmit="return sendMessage()">
+        <input type="text" id="chatInput" placeholder="Type a message…" required>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  function confirmLogout() { return confirm("Are you sure you want to log out?"); }
+
+  function selectChat(element) {
+    document.querySelectorAll('.chat-user').forEach(u => u.classList.remove('active'));
+    element.classList.add('active');
+    document.getElementById('chatBody').innerHTML =
+      '<div class="bubble them">Chat loaded with ' + element.textContent + '</div>';
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) { alert('Please type a message before sending.'); return false; }
+
+    const chatBody = document.getElementById('chatBody');
+    const msg = document.createElement('div');
+    msg.classList.add('bubble', 'me');
+    msg.textContent = text;
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    input.value = '';
+    return false;
+  }
+</script>
+
+</body>
+</html>

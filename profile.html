@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile — CSTCommunity</title>
+
+<link rel="stylesheet" href="theme.css">
+<script defer src="theme.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #f0f0f0; }
+header.header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background-color: transparent; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { font-weight: 700; font-size: 1.5rem; color: #fff; background-color: #db4437; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; }
+.site-title, .small { color: #db4437; font-weight: 600; margin: 0; }
+nav.nav a { text-decoration: none; font-weight: 600; color: #db4437; margin-right: 12px; }
+nav.nav a.cta { font-weight: 700; }
+nav.nav button.theme-toggle { padding: 8px 16px; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; background-color: #555; color: #fff; transition: 0.25s; }
+nav.nav button.theme-toggle:hover { background-color: #777; }
+
+main.container { display: flex; justify-content: center; align-items: flex-start; padding: 40px 16px; }
+.card { padding: 32px; border-radius: 16px; background-color: #ffffff; box-shadow: 0 8px 24px rgba(0,0,0,0.2); width: 100%; max-width: 480px; text-align: center; }
+
+h1 { margin-bottom: 16px; font-size: 2rem; }
+p.lead { margin-bottom: 24px; font-size: 1.1rem; color: #db4437; }
+
+.field { display: flex; flex-direction: column; margin-bottom: 16px; text-align: left; }
+.field label { margin-bottom: 6px; font-weight: 600; }
+.field input, .field select, .field textarea { padding: 10px 14px; border-radius: 12px; border: 1px solid #ccc; font-size: 1rem; width: 100%; transition: 0.25s; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #db4437; box-shadow: 0 0 0 2px rgba(219,68,55,0.2); }
+
+.bio { resize: vertical; }
+
+.actions { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.btn { padding: 12px; border-radius: 12px; border: none; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; transition: 0.25s; }
+.btn.primary { background-color: #db4437; color: #fff; }
+.btn.primary:hover { background-color: #c1351d; }
+.btn.ghost { background-color: #f0f0f0; color: #333; border: 1px solid #ccc; }
+.btn.ghost:hover { background-color: #e0e0e0; }
+
+.dark body { background-color: #1e1e1e; color: #fff; }
+.dark .card { background-color: #2c2c2c; color: #fff; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+@media (max-width: 500px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  nav.nav { flex-wrap: wrap; gap: 8px; }
+  .card { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <div class="site-title">CSTCommunity.ph</div>
+      <div class="small">User Profile</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="discussion.html">Discussion</a>
+    <a href="resources.html">Resources</a>
+    <a href="messages.html">Messages</a>
+    <a href="announcements.html">Announcement</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="events.html">Events</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html" class="cta" onclick="return confirmLogout()">Log out</a>
+    <button id="themeToggle" class="theme-toggle">Dark mode</button>
+  </nav>
+</header>
+
+<main class="container">
+<section class="card">
+  <h1>Your Profile</h1>
+  <p class="lead">Review your information or update when needed.</p>
+
+  <!-- Display mode -->
+  <div id="profileView">
+    <div class="field"><label>Full Name</label><div id="viewName"></div></div>
+    <div class="field"><label>Email</label><div id="viewEmail"></div></div>
+    <div class="field"><label>Phone</label><div id="viewPhone"></div></div>
+    <div class="field"><label>Role</label><div id="viewRole"></div></div>
+    <div class="field"><label>Bio</label><div id="viewBio"></div></div>
+    <div class="actions">
+      <button class="btn primary" onclick="enableEdit()">Update Profile</button>
+      <button class="btn ghost" onclick="deleteAccount()">Delete Account</button>
+    </div>
+  </div>
+
+  <!-- Edit mode -->
+  <form id="profileForm" style="display:none;" onsubmit="return saveProfile()">
+    <div class="grid-2">
+      <div class="field"><label>Full Name</label><input type="text" id="fullName" required></div>
+      <div class="field"><label>Email</label><input type="email" id="email" required></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Phone</label><input type="text" id="phone"></div>
+      <div class="field"><label>Role</label>
+        <select id="role"><option>Student</option><option>Faculty</option><option>Alumni</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Bio</label><textarea id="bio" class="bio" rows="4"></textarea></div>
+    <div class="actions">
+      <button type="submit" class="btn primary">Save changes</button>
+      <button type="button" class="btn ghost" onclick="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+
+</section>
+</main>
+
+<script>
+function confirmLogout() { return confirm("Are you sure you want to log out?"); }
+
+// Load current user
+let currentEmail = localStorage.getItem("currentUser");
+let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+let user = accounts.find(acc => acc.email === currentEmail);
+
+// If no user, fallback to first account
+if(!user && accounts.length>0){ user = accounts[0]; currentEmail = user.email; localStorage.setItem("currentUser", currentEmail); }
+if(!user){ alert("No user found. Please sign up."); window.location.href="signup.html"; }
+
+function loadProfileView() {
+  document.getElementById('viewName').textContent = user.name;
+  document.getElementById('viewEmail').textContent = user.email;
+  document.getElementById('viewPhone').textContent = user.phone || '-';
+  document.getElementById('viewRole').textContent = user.role || '-';
+  document.getElementById('viewBio').textContent = user.bio || '-';
+}
+
+function enableEdit() {
+  document.getElementById('profileView').style.display = 'none';
+  document.getElementById('profileForm').style.display = 'block';
+
+  document.getElementById('fullName').value = user.name;
+  document.getElementById('email').value = user.email;
+  document.getElementById('phone').value = user.phone || '';
+  document.getElementById('role').value = user.role || 'Student';
+  document.getElementById('bio').value = user.bio || '';
+}
+
+function cancelEdit() {
+  document.getElementById('profileForm').style.display = 'none';
+  document.getElementById('profileView').style.display = 'block';
+}
+
+function saveProfile() {
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  if(!name || !email){ alert("Full Name and Email cannot be empty."); return false; }
+
+  const namePattern = /^[A-Za-z]+, [A-Za-z]+(?: [A-Za-z]\.)?$/;
+  if(!namePattern.test(name)){ alert("Full name must be: Surname, First M.I."); return false; }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailPattern.test(email)){ alert("Enter a valid email."); return false; }
+
+  // Update user info
+  user.name = name;
+  user.email = email;
+  user.phone = document.getElementById('phone').value.trim();
+  user.role = document.getElementById('role').value;
+  user.bio = document.getElementById('bio').value.trim();
+
+  // Save to localStorage
+  let idx = accounts.findIndex(acc => acc.email === currentEmail);
+  if(idx !== -1){ accounts[idx] = user; localStorage.setItem("accounts", JSON.stringify(accounts)); }
+  localStorage.setItem("currentUser", user.email);
+
+  alert("Profile updated successfully!");
+  cancelEdit();
+  loadProfileView();
+  return false;
+}
+
+function deleteAccount() {
+  if(confirm("Are you sure you want to delete your account? This action cannot be undone.")){
+    accounts = accounts.filter(acc => acc.email !== currentEmail);
+    localStorage.setItem("accounts", JSON.stringify(accounts));
+    localStorage.removeItem("currentUser");
+    alert("Account deleted.");
+    window.location.href = "signup.html";
+  }
+}
+
+loadProfileView();
+</script>
+
+</body>
+</html>

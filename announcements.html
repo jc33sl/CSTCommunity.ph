@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Announcements — CSTCommunity</title>
+
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="theme.js"></script>
+
+  <style>
+    /* Universal box-sizing */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f0f0f0;
+
+    }
+
+    header.header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background-color: transparent;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff;
+      background-color: #db4437;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .site-title, .small { color: #db4437; font-weight: 600; margin: 0; }
+
+    nav.nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #db4437;
+      margin-right: 12px;
+    }
+    nav.nav a.cta { font-weight: 700; }
+    nav.nav button.theme-toggle {
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #555;
+      color: #fff;
+      transition: 0.25s;
+    }
+    nav.nav button.theme-toggle:hover { background-color: #777; }
+
+    main.container {
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      width: 100%;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px; /* maximize width */
+      padding: 32px;
+      border-radius: 16px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    h1 { margin-bottom: 16px; font-size: 2rem; }
+    p.lead { margin-bottom: 24px; font-size: 1.1rem; color: #db4437; }
+
+    .announcement-card {
+      background: #f9f9f9;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      transition: .25s;
+    }
+    .announcement-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    }
+    .meta { font-size: 13px; color: #777; margin-bottom: 8px; }
+    .announcement-form { margin-bottom: 30px; }
+
+    form .field { display: flex; flex-direction: column; margin-bottom: 16px; }
+    form .field label { margin-bottom: 6px; font-weight: 600; }
+    form .field input, form .field textarea {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      width: 100%;
+      transition: 0.25s;
+    }
+    form .field input:focus, form .field textarea:focus {
+      outline: none;
+      border-color: #db4437;
+      box-shadow: 0 0 0 2px rgba(219,68,55,0.2);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn.primary { background-color: #db4437; color: #fff; padding: 12px 18px; border-radius: 12px; border: none; font-weight: 600; cursor: pointer; }
+    .btn.primary:hover { background-color: #c1351d; }
+
+    /* Dark mode */
+    .dark body { background-color: #1e1e1e; color: #fff; }
+    .dark .card { background-color: #2c2c2c; color: #fff; }
+    .dark .announcement-card { background-color: #333; color: #fff; }
+    .dark .meta { color: #aaa; }
+
+    @media (max-width: 600px) { .card { padding: 24px; } }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <div class="site-title">CSTCommunity.ph</div>
+      <div class="small">Announcements</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="profile.html">Profile</a>
+    <a href="discussion.html">Discussion</a>
+    <a href="resources.html">Resources</a>
+    <a href="messages.html">Messages</a>
+
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="events.html">Events</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html" class="cta" onclick="return confirmLogout()">Log out</a>
+    <button id="themeToggle" class="theme-toggle">Dark mode</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h1>Announcements</h1>
+    <p class="lead">Official updates from the community and faculty.</p>
+
+    <!-- Optional Admin Add Announcement Form -->
+    <!--
+    <form class="announcement-form" onsubmit="return addAnnouncement()">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" id="annTitle" placeholder="Announcement title" required>
+      </div>
+      <div class="field">
+        <label>Content</label>
+        <textarea id="annContent" rows="3" placeholder="Announcement details" required></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="submit">Post Announcement</button>
+      </div>
+    </form>
+    -->
+
+    <div id="announcementList">
+      <div class="announcement-card">
+        <div class="meta">Admin • 2h ago</div>
+        <h3>Cybersecurity Bootcamp 2025</h3>
+        <p>Registration is now open! Limited slots available.</p>
+      </div>
+
+      <div class="announcement-card">
+        <div class="meta">FEU-IT Department • 1 day ago</div>
+        <h3>Maintenance: Servers Offline Tonight</h3>
+        <p>Platform downtime from 11PM–2AM. Please plan accordingly.</p>
+      </div>
+
+      <div class="announcement-card">
+        <div class="meta">Moderator • 3 days ago</div>
+        <h3>New Learning Modules Released</h3>
+        <p>Check the resource center for updated cybersecurity materials.</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+  function confirmLogout() { return confirm("Are you sure you want to log out?"); }
+
+  function addAnnouncement() {
+    const title = document.getElementById('annTitle').value.trim();
+    const content = document.getElementById('annContent').value.trim();
+    if (!title || !content) { alert('Please fill out both fields.'); return false; }
+
+    const container = document.getElementById('announcementList');
+    const card = document.createElement('div');
+    card.classList.add('announcement-card');
+    const meta = document.createElement('div');
+    meta.classList.add('meta');
+    meta.textContent = 'You • just now';
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    const p = document.createElement('p');
+    p.textContent = content;
+
+    card.appendChild(meta);
+    card.appendChild(h3);
+    card.appendChild(p);
+    container.prepend(card);
+
+    document.getElementById('annTitle').value = '';
+    document.getElementById('annContent').value = '';
+    return false;
+  }
+</script>
+
+</body>
+</html>

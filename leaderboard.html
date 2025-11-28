@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard — CSTCommunity</title>
+
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="theme.js"></script>
+
+  <style>
+    /* Universal box-sizing */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f0f0f0;
+    }
+
+    header.header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background-color: transparent;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff;
+      background-color: #db4437;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .site-title, .small { color: #db4437; font-weight: 600; margin: 0; }
+
+    nav.nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #db4437;
+      margin-right: 12px;
+    }
+    nav.nav a.cta { font-weight: 700; }
+    nav.nav button.theme-toggle {
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #555;
+      color: #fff;
+      transition: 0.25s;
+    }
+    nav.nav button.theme-toggle:hover { background-color: #777; }
+
+    main.container {
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      width: 100%;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      padding: 32px;
+      border-radius: 16px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    h1 { margin-bottom: 16px; font-size: 2rem; }
+    p.lead { margin-bottom: 24px; font-size: 1.1rem; color: #db4437; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 14px;
+      font-size: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #db4437;
+      color: #fff;
+      text-align: left;
+    }
+    tr:hover { background: rgba(219,68,55,0.1); }
+    .top-rank { font-weight: 700; color: #c1351d; }
+
+    /* Dark mode */
+    .dark body { background-color: #1e1e1e; color: #fff; }
+    .dark .card { background-color: #2c2c2c; color: #fff; }
+    .dark th { background-color: #c1351d; color: #fff; }
+    .dark td, .dark tr:hover { color: #fff; border-color: #555; background-color: #333; }
+
+    @media (max-width: 600px) { .card { padding: 24px; } }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <div class="site-title">CSTCommunity.ph</div>
+      <div class="small">Leaderboard</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="profile.html">Profile</a>
+    <a href="discussion.html">Discussion</a>
+    <a href="resources.html">Resources</a>
+    <a href="messages.html">Messages</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="events.html">Events</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html" class="cta" onclick="return confirmLogout()">Log out</a>
+    <button id="themeToggle" class="theme-toggle">Dark mode</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h1>Top Users</h1>
+    <p class="lead">Rankings based on contributions, activity, and community engagement.</p>
+
+     <table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>User</th>
+      <th>Points</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="top-rank">
+      <td>#1</td>
+      <td>Legaspi, John Carlo</td>
+      <td>4,920</td>
+    </tr>
+    <tr class="light-row">
+      <td>#2</td>
+      <td>Mae, Anna</td>
+      <td>4,210</td>
+    </tr>
+    <tr class="light-row">
+      <td>#3</td>
+      <td>Garcia, Anton</td>
+      <td>3,740</td>
+    </tr>
+    <tr class="light-row">
+      <td>#4</td>
+      <td>Santos, Rei</td>
+      <td>3,130</td>
+    </tr>
+    <tr class="light-row">
+      <td>#5</td>
+      <td>Delacruz, Mia</td>
+      <td>2,950</td>
+    </tr>
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff; /* white table background */
+  }
+
+  th, td {
+    padding: 14px;
+    font-size: 15px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #db4437;
+    color: #fff;
+    text-align: left;
+  }
+
+  tr:hover {
+    background: rgba(219,68,55,0.1);
+  }
+
+  .top-rank {
+    font-weight: 700;
+    color: #c1351d;
+  }
+
+  .light-row {
+    background-color: #fff; /* white row background */
+    color: #000; /* black text */
+  }
+
+  .light-row:hover {
+    background-color: #f2f2f2; /* subtle hover effect */
+  }
+</style>
+
+<script>
+  function confirmLogout() { return confirm("Are you sure you want to log out?"); }
+</script>
+
+</body>
+</html>
